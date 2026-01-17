@@ -1,4 +1,4 @@
-# Soccer Computer VisionAnalysis System
+# Soccer Computer Vision Analysis System
 
 This project demonstrates how to build a complete soccer analysis system using machine learning and computer vision techniques. The system detects and tracks players, referees, and the ball, assigning players to teams based on jersey colors, and calculates real-world metrics such as player speed and distance covered.
 
