@@ -1,12 +1,33 @@
 # Soccer Computer Vision Analysis System
 
-This project demonstrates how to build a complete soccer analysis system using machine learning and computer vision techniques. The system detects and tracks players, referees, and the ball, assigning players to teams based on jersey colors, and calculates real-world metrics such as player speed and distance covered.
+An end-to-end computer-vision pipeline that turns broadcast soccer footage into
+tactical analytics — detecting and tracking players, referees, and the ball,
+assigning teams by jersey color, compensating for camera motion, and computing
+real-world player speed, distance covered, and per-team ball possession.
 
-The project combines models like YOLO, classical computer vision techniques, and custom-trained models to solve real-world sports analytics problems.
+![Annotated match analysis demo](assets/demo.gif)
+
+*Live output: per-player IDs and speed/distance, team-colored markers, ball-possession tracking, and camera-motion compensation.*
+
+# Results
+
+Custom YOLO detector evaluated on a held-out test split (Apple M2 / MPS). Full report: [EVALUATION.md](EVALUATION.md).
+
+| Metric | Test split | Val split |
+|---|---|---|
+| mAP@0.5 | **78.2%** | 74.7% |
+| mAP@0.5:0.95 | 52.4% | 52.7% |
+| Precision | 83.2% | 83.6% |
+| Recall | 77.5% | 72.3% |
+
+**Per-class mAP@0.5 (test):** player 96.9% · goalkeeper 98.0% · referee 92.5% · ball 25.2% *(small-object, the hard case)*
+
+- **~75 FPS** detection-only throughput (batch 20, Apple M2 MPS) — real-time on the 750-frame sample clip.
+- **Baseline contrast:** stock COCO `yolov8n` has no football roles — it collapses referees, goalkeepers, and players into a single generic `person` class. The custom detector recovers those roles, which the entire downstream pipeline depends on.
 
 # Features
 
-- Object detection using a custom-trained YOLO  model
+- Object detection using a custom-trained YOLO model
 - Object tracking across video frames using interpolation
 - Team assignment using KMeans clustering on jersey colors
 - Camera motion estimation using optical flow
@@ -16,14 +37,6 @@ The project combines models like YOLO, classical computer vision techniques, and
 # System pipeline
 
 Object Detection -> Object Tracking -> Team Classification -> Camera Motion Compensation -> Perspective Transformation -> Player Metrics Calculation
-
-# Training the model
-
-For object detection, the out-of-the-box YOLOv8 model is not good enough for analysis, as it often labels people and objects on the sideline which are not involved in the match. Furthermore, it cannot distinguish between referees and players.
-
-That is why I trained a custom YOLO model using a labeled soccer image dataset from Roboflow: https://universe.roboflow.com/roboflow-jvuqo/football-players-detection-3zvbc/dataset/1
-
-Training was done on Google Colaboratory, with 100 epochs
 
 # Usage
 
@@ -54,6 +67,14 @@ Run `python main.py --help` for all options:
 | `--no-cache` | off | Recompute instead of using cached stubs |
 | `--fps` | auto | Override the auto-detected frame rate |
 
+# Training the model
+
+For object detection, the out-of-the-box YOLOv8 model is not good enough for analysis, as it often labels people and objects on the sideline which are not involved in the match. Furthermore, it cannot distinguish between referees and players.
+
+That is why I trained a custom YOLO model using a labeled soccer image dataset from Roboflow: https://universe.roboflow.com/roboflow-jvuqo/football-players-detection-3zvbc/dataset/1
+
+Training was done on Google Colaboratory, with 100 epochs.
+
 # Libraries
 
 The following libraries were used in the project:
@@ -64,6 +85,3 @@ The following libraries were used in the project:
 - NumPy
 - Matplotlib
 - Pandas
-
-
-
