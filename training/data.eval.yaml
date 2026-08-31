@@ -1,0 +1,16 @@
+# Evaluation-only dataset config.
+# The committed data.yaml has a broken `test:` path (../test/images -> nonexistent).
+# This file fixes it and uses an absolute root so `model.val()` works from anywhere.
+# Not used by training; safe to regenerate.
+
+path: /Users/mingzheli/Documents/vscode/Football Computer Vision/training/football-players-detection-1/football-players-detection-1
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 4
+names:
+  0: ball
+  1: goalkeeper
+  2: player
+  3: referee
