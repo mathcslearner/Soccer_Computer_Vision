@@ -10,9 +10,12 @@ sys.path.append("../")
 from utils import get_center_of_bbox, get_bbox_width, get_foot_position
 
 class Tracker():
-    def __init__(self, model_path):
+    def __init__(self, model_path, conf=0.1, batch_size=20, device=None):
         self.model = YOLO(model_path)
         self.tracker = sv.ByteTrack()
+        self.conf = conf
+        self.batch_size = batch_size
+        self.device = device
 
     def add_position_to_tracks(self, tracks):
         for object, object_tracks in tracks.items():
@@ -40,11 +43,10 @@ class Tracker():
         return ball_positions
 
     def detect_frames(self, frames):
-        batch_size = 20
         detections = []
 
-        for i in range(0, len(frames), batch_size):
-            detections_batch = self.model.predict(frames[i:i + batch_size], conf=0.1)
+        for i in range(0, len(frames), self.batch_size):
+            detections_batch = self.model.predict(frames[i:i + self.batch_size], conf=self.conf, device=self.device)
             detections += detections_batch
 
         return detections

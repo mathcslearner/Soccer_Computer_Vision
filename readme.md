@@ -25,6 +25,35 @@ That is why I trained a custom YOLO model using a labeled soccer image dataset f
 
 Training was done on Google Colaboratory, with 100 epochs
 
+# Usage
+
+Install dependencies (Python 3.11+ recommended) and run the pipeline:
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+# Analyze the bundled sample clip
+python main.py
+
+# Or run on your own video with custom settings
+python main.py --input path/to/match.mp4 --output annotated.mp4 --device mps
+```
+
+The output frame rate and speed metrics are auto-detected from the source video.
+Run `python main.py --help` for all options:
+
+| Flag | Default | Description |
+|---|---|---|
+| `-i, --input` | sample clip | Input match video |
+| `-o, --output` | `output_videos/output_video.mp4` | Annotated output |
+| `-m, --model` | `models/best.pt` | YOLO detector weights |
+| `--conf` | `0.1` | Detection confidence threshold |
+| `--batch-size` | `20` | Frames per inference batch |
+| `--device` | `auto` | `cpu` / `mps` / `cuda` / `auto` |
+| `--no-cache` | off | Recompute instead of using cached stubs |
+| `--fps` | auto | Override the auto-detected frame rate |
+
 # Libraries
 
 The following libraries were used in the project:

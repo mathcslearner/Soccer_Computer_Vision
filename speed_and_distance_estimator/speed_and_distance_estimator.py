@@ -4,9 +4,9 @@ from utils import measure_distance, get_foot_position
 import cv2
 
 class SpeedAndDistanceEstimator():
-    def __init__(self):
+    def __init__(self, frame_rate=24):
         self.frame_window = 5
-        self.frame_rate = 24
+        self.frame_rate = frame_rate
     
     def add_speed_and_distance_to_tracks(self, tracks):
         total_distance = {}
